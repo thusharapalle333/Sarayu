@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Sarayu — Our Story & Mission</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,300;1,9..144,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5EFE6;
+  --warm-white: #FAF5EE;
+  --surface: #FDF9F4;
+  --sage: #7A9E7E;
+  --sage-light: #DFECDF;
+  --sage-dark: #4A7050;
+  --lavender: #9B8EC4;
+  --lavender-light: #EAE6F5;
+  --peach: #D4785A;
+  --peach-light: #F7EAE4;
+  --amber: #C07B3A;
+  --amber-light: #F5ECD8;
+  --clay: #B5714E;
+  --clay-light: #F2E4D8;
+  --moss: #5C7A52;
+  --sand: #E8DDD0;
+  --text: #2C2417;
+  --text-mid: #5C4F3A;
+  --text-soft: #9A8A74;
+  --border: rgba(44,36,23,0.09);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  padding: 0 40px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(245,239,230,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-family: 'Fraunces', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-mark {
+  width: 32px; height: 32px;
+  background: var(--sage);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+
+.nav-links { display: flex; align-items: center; gap: 32px; }
+.nav-links a {
+  font-size: 14px; font-weight: 400; color: var(--text-mid);
+  text-decoration: none; transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--sage-dark); font-weight: 500; }
+
+.nav-cta {
+  padding: 10px 22px;
+  background: var(--text);
+  color: var(--cream);
+  border-radius: 99px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--sage-dark); transform: translateY(-1px); }
+
+/* ── REVEAL ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ── HERO ── */
+.about-hero {
+  padding: 148px 40px 100px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0; z-index: 0; overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+}
+
+.blob-1 { width: 500px; height: 500px; background: #C4D9B8; top: -80px; left: -100px; animation: drift 13s ease-in-out infinite alternate; }
+.blob-2 { width: 420px; height: 420px; background: #D4CAEB; top: 60px; right: -80px; animation: drift 16s ease-in-out infinite alternate-reverse; }
+.blob-3 { width: 360px; height: 360px; background: #E8C9B0; bottom: -60px; left: 35%; animation: drift 11s ease-in-out infinite alternate; }
+
+@keyframes drift {
+  from { transform: translate(0,0) scale(1); }
+  to { transform: translate(28px,18px) scale(1.04); }
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--sage-light);
+  color: var(--sage-dark);
+  font-size: 13px; font-weight: 500;
+  padding: 8px 18px;
+  border-radius: 99px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(122,158,126,0.25);
+  animation: fadeUp 0.6s ease both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.about-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(38px, 6vw, 68px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 22px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.about-hero h1 em { font-style: italic; color: var(--sage-dark); }
+
+.about-hero p {
+  font-size: clamp(16px, 2vw, 19px);
+  color: var(--text-mid);
+  font-weight: 300;
+  line-height: 1.75;
+  max-width: 560px;
+  margin: 0 auto;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+/* ── STORY SECTION ── */
+.story {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+
+.story-moment {
+  background: var(--warm-white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 48px;
+  margin-bottom: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.story-moment::before {
+  content: '"';
+  font-family: 'Fraunces', serif;
+  font-size: 200px;
+  color: var(--sage-light);
+  position: absolute;
+  top: -30px; left: 20px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.story-moment-inner { position: relative; z-index: 1; }
+
+.story-moment p {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(20px, 2.8vw, 28px);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.story-moment-attr {
+  font-size: 13px;
+  color: var(--text-soft);
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.story-moment-attr::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 1.5px;
+  background: var(--sage);
+}
+
+.story-body { display: flex; flex-direction: column; gap: 28px; }
+
+.story-body p {
+  font-size: 17px;
+  color: var(--text-mid);
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+.story-body p strong { font-weight: 500; color: var(--text); }
+
+.story-body p em {
+  font-style: italic;
+  color: var(--sage-dark);
+  font-family: 'Fraunces', serif;
+}
+
+/* ── MISSION ── */
+.mission {
+  background: var(--text);
+  padding: 100px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.mission::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 50%, rgba(122,158,126,0.15) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 30%, rgba(155,142,196,0.12) 0%, transparent 60%);
+}
+
+.mission-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+
+.mission-eyebrow {
+  display: inline-block;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 24px;
+}
+
+.mission h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.15;
+  margin-bottom: 24px;
+}
+
+.mission h2 em { font-style: italic; color: var(--sage); }
+
+.mission-lead {
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: rgba(250,247,242,0.7);
+  font-weight: 300;
+  line-height: 1.75;
+  max-width: 580px;
+  margin: 0 auto 60px;
+}
+
+.mission-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  text-align: left;
+}
+
+.pillar {
+  background: rgba(250,247,242,0.06);
+  border: 1px solid rgba(250,247,242,0.1);
+  border-radius: var(--radius-sm);
+  padding: 28px 24px;
+}
+
+.pillar-icon { font-size: 28px; margin-bottom: 14px; }
+.pillar h3 { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500; color: var(--cream); margin-bottom: 10px; }
+.pillar p { font-size: 14px; color: rgba(250,247,242,0.6); line-height: 1.65; font-weight: 300; }
+
+/* ── VALUES ── */
+.values {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 100px 40px;
+}
+
+.section-eyebrow {
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sage-dark);
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  line-height: 1.18;
+  margin-bottom: 16px;
+}
+
+.section-title em { font-style: italic; color: var(--sage-dark); }
+
+.section-sub {
+  font-size: 17px;
+  color: var(--text-mid);
+  font-weight: 300;
+  margin-bottom: 52px;
+  max-width: 520px;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.value-card {
+  background: var(--warm-white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 32px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.value-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+
+.value-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.value-card p { font-size: 14px; color: var(--text-mid); line-height: 1.65; font-weight: 300; }
+
+/* ── FOUNDER ── */
+.founder {
+  background: var(--sage-light);
+  padding: 100px 40px;
+}
+
+.founder-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.founder-portrait {
+  text-align: center;
+}
+
+.portrait-circle {
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sage) 0%, var(--sage-dark) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 72px;
+  margin: 0 auto 16px;
+  border: 4px solid white;
+  box-shadow: 0 8px 32px rgba(74,112,80,0.2);
+}
+
+.founder-name {
+  font-family: 'Fraunces', serif;
+  font-size: 20px; font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.founder-title { font-size: 13px; color: var(--sage-dark); font-weight: 500; }
+
+.founder-bio { display: flex; flex-direction: column; gap: 18px; }
+
+.founder-bio p { font-size: 16px; color: var(--text-mid); font-weight: 300; line-height: 1.8; }
+.founder-bio p strong { font-weight: 500; color: var(--text); }
+
+.founder-quote {
+  background: white;
+  border-left: 3px solid var(--sage);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  padding: 18px 22px;
+  font-family: 'Fraunces', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* ── GET INVOLVED ── */
+.involved {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 100px 40px;
+}
+
+.involved-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 52px;
+}
+
+.involved-card {
+  background: var(--warm-white);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: all 0.25s;
+}
+
+.involved-card:hover { transform: translateY(-4px); box-shadow: 0 16px 48px rgba(28,27,24,0.08); }
+
+.involved-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px; font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: 99px;
+  align-self: flex-start;
+}
+
+.involved-card h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 22px; font-weight: 700;
+  line-height: 1.2;
+}
+
+.involved-card p { font-size: 14px; color: var(--text-mid); line-height: 1.7; font-weight: 300; flex: 1; }
+
+.involved-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.involved-list li {
+  font-size: 13px;
+  color: var(--text-mid);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.involved-list li::before {
+  content: '→';
+  color: var(--sage);
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.involved-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 22px;
+  border-radius: 99px;
+  font-size: 14px; font-weight: 500;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+/* ── NONPROFIT COMMITMENT ── */
+.nonprofit {
+  background: var(--peach-light);
+  border-top: 1px solid rgba(232,132,106,0.15);
+  border-bottom: 1px solid rgba(232,132,106,0.15);
+  padding: 80px 40px;
+  text-align: center;
+}
+
+.nonprofit-inner { max-width: 680px; margin: 0 auto; }
+
+.nonprofit h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.nonprofit h2 em { font-style: italic; color: var(--peach); }
+
+.nonprofit p {
+  font-size: 16px;
+  color: var(--text-mid);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.nonprofit-pledges {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+
+.pledge {
+  background: white;
+  border-radius: var(--radius-sm);
+  padding: 22px 20px;
+  border: 1px solid rgba(232,132,106,0.15);
+}
+
+.pledge-icon { font-size: 24px; margin-bottom: 10px; }
+.pledge h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.pledge p { font-size: 13px; color: var(--text-soft); line-height: 1.6; }
+
+/* ── CONTACT / CTA ── */
+.contact {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 100px 40px;
+  text-align: center;
+}
+
+.contact h2 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.contact h2 em { font-style: italic; color: var(--sage-dark); }
+
+.contact p {
+  font-size: 16px;
+  color: var(--text-mid);
+  font-weight: 300;
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+.contact-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 40px;
+  text-align: left;
+  max-width: 400px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-row {
+  background: var(--warm-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: var(--text);
+  transition: all 0.2s;
+}
+
+.contact-row:hover { border-color: var(--sage); transform: translateX(4px); }
+.contact-row-icon { font-size: 22px; }
+.contact-row-label { font-size: 12px; color: var(--text-soft); margin-bottom: 2px; }
+.contact-row-value { font-size: 14px; font-weight: 500; }
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 34px;
+  background: var(--text);
+  color: var(--cream);
+  border-radius: 99px;
+  font-size: 15px; font-weight: 500;
+  text-decoration: none;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.25s;
+}
+
+.btn-primary:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(74,112,80,0.25); }
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-soft);
+  line-height: 1.9;
+}
+
+.footer-logo {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  display: block;
+  margin-bottom: 12px;
+}
+
+footer a { color: var(--sage-dark); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 720px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .about-hero { padding: 120px 24px 80px; }
+  .story, .values, .involved, .contact { padding: 60px 24px; }
+  .founder { padding: 60px 24px; }
+  .founder-inner { grid-template-columns: 1fr; gap: 36px; }
+  .mission { padding: 70px 24px; }
+  .mission-pillars { grid-template-columns: 1fr; }
+  .values-grid { grid-template-columns: 1fr; }
+  .involved-grid { grid-template-columns: 1fr; }
+  .nonprofit { padding: 60px 24px; }
+  .nonprofit-pledges { grid-template-columns: 1fr; }
+  .story-moment { padding: 32px 24px; }
+}
+
+/* ── Nature glyph rendering ── */
+.logo-mark,
+.scene-emoji,
+.step-icon,
+.feature-icon,
+.who-icon,
+.pillar-icon,
+.value-icon,
+.pledge-icon,
+.contact-row-icon,
+.success-circle,
+.portrait-circle,
+.involved-tag {
+  font-family: serif;
+  font-weight: 300;
+}
+
+.logo-mark {
+  font-size: 18px;
+  opacity: 0.9;
+  letter-spacing: 0;
+}
+
+.scene-emoji {
+  font-size: 24px;
+  opacity: 0.75;
+  font-family: serif;
+  font-weight: 300;
+}
+
+.who-icon {
+  font-size: 28px;
+  opacity: 0.8;
+  font-family: serif;
+  font-weight: 300;
+}
+
+.step-icon,
+.feature-icon,
+.pillar-icon,
+.value-icon,
+.pledge-icon {
+  font-size: 20px;
+  opacity: 0.8;
+  font-family: serif;
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-row-icon {
+  font-size: 18px;
+  opacity: 0.75;
+  font-family: serif;
+}
+
+.success-circle {
+  font-size: 28px;
+}
+
+.footer-logo {
+  font-family: 'Fraunces', serif;
+  letter-spacing: 0.02em;
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="sarayu-landing.html" class="logo">
+    <div class="logo-mark">𓆉</div>
+    Sarayu
+  </a>
+  <div class="nav-links">
+    <a href="sarayu-landing.html">Home</a>
+    <a href="sarayu-about.html" class="active">About</a>
+    <a href="sarayu-landing.html#features">Features</a>
+    <a href="sarayu-landing.html#waitlist">Join waitlist</a>
+    <a href="sarayu-app.html" class="nav-cta">Try the demo →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+  <div class="hero-bg">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="eyebrow"><span>𓆉</span> Our story</div>
+    <h1>Built from a moment that was<br><em>impossible to ignore</em></h1>
+    <p>Sarayu exists because one student looked across a PE class, saw a girl sitting alone covering her ears — and decided she had to do something.</p>
+  </div>
+</section>
+
+<!-- THE STORY -->
+<section class="story">
+
+  <div class="story-moment reveal">
+    <div class="story-moment-inner">
+      <p>She was sitting in the corner of the gym. The noise was too much. Her hands were pressed over her ears, eyes down, completely alone — while everyone else played.</p>
+      <div class="story-moment-attr">The moment that started everything · Bay Area, CA</div>
+    </div>
+  </div>
+
+  <div class="story-body">
+    <p class="reveal">That image stayed. It didn't go away after PE. It didn't go away that evening. It raised a question that felt impossible to shake: <strong>why does this keep happening, when the people around her clearly want to help?</strong></p>
+
+    <p class="reveal">The answer, it turned out, wasn't a lack of care. Teachers cared. Aides cared. Parents cared. The problem was a lack of <em>information</em>. Every neurodivergent student is different. What overwhelms one child calms another. Without a way to track patterns, the people supporting these students were doing their best — but guessing, every single day.</p>
+
+    <p class="reveal">Sarayu was born out of that realization. What if there was a simple tool that helped caregivers <strong>stop guessing and start knowing</strong>? What if a student like that girl in PE had a quiet, safe space on a device — something that was hers, no confrontation, no embarrassment? What if AI could turn a teacher's 90-second daily log into real, personalized insights?</p>
+
+    <p class="reveal">That's what we're building. Not for a grade. Not for a portfolio. <em>Because a girl sat alone in a gym, and that matters.</em></p>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission">
+  <div class="mission-inner">
+    <div class="mission-eyebrow reveal">Our mission</div>
+    <h2 class="reveal">Every student deserves to be<br><em>understood</em> — not just managed</h2>
+    <p class="mission-lead reveal">Sarayu is a free, open tool for schools and families supporting neurodivergent students. We use gentle AI to find patterns, reduce guesswork, and give every child a calm space that's truly theirs.</p>
+
+    <div class="mission-pillars">
+      <div class="pillar reveal">
+        <div class="pillar-icon">◌</div>
+        <h3>Always free for schools</h3>
+        <p>As a nonprofit, Sarayu will always be free for educators and families. No paywalls on features that matter. No subscription tiers.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">⊛</div>
+        <h3>Privacy as a foundation</h3>
+        <p>Student data belongs to schools. No ads, no data selling, no third-party access. FERPA-aligned from day one, not as an afterthought.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">❃</div>
+        <h3>Grows with the community</h3>
+        <p>Sarayu is built with feedback from real teachers, aides, and families. Every update comes from real needs in real classrooms.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values">
+  <div class="section-eyebrow reveal">What we believe</div>
+  <h2 class="section-title reveal">The values behind<br><em>every decision we make</em></h2>
+  <p class="section-sub reveal">These aren't words on a wall. They're the filter for every feature, every design choice, every line of code.</p>
+
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <div class="value-icon" style="background:var(--sage-light);">𓇼</div>
+      <div>
+        <h3>Every student is an individual</h3>
+        <p>Generic advice doesn't work for neurodivergent kids. Jamie's triggers are nothing like Riley's. Sarayu never generalizes — every insight is built from that student's own data.</p>
+      </div>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon" style="background:var(--lavender-light);">⊹</div>
+      <div>
+        <h3>Caregivers deserve support too</h3>
+        <p>Teachers and aides carry enormous weight. Sarayu isn't just for students — it's a tool that lightens the load on the people who show up every single day.</p>
+      </div>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon" style="background:var(--peach-light);">〰</div>
+      <div>
+        <h3>Dignity before data</h3>
+        <p>No student should ever feel observed, tracked, or labeled. The calm zone is the student's own space. Logs stay between teachers and families. Always.</p>
+      </div>
+    </div>
+    <div class="value-card reveal">
+      <div class="value-icon" style="background:var(--amber-light);">❂</div>
+      <div>
+        <h3>Accessibility means everyone</h3>
+        <p>Schools with fewer resources need tools like this most. Sarayu is built to work on older devices, low-bandwidth connections, and in any language.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder">
+  <div class="founder-inner">
+    <div class="founder-portrait reveal">
+      <div class="portrait-circle">✦</div>
+      <div class="founder-name">The Founder</div>
+      <div class="founder-title">Student · Bay Area, CA</div>
+    </div>
+    <div class="founder-bio reveal">
+      <p>Sarayu was created by a <strong>high school student from the Bay Area</strong> who watched a special-needs girl sit alone in the corner of a PE class — and couldn't stop thinking about why that kept happening, and what could actually change it.</p>
+      <p>She has a friend whose brother has autism. She goes to a school with many neurodivergent students. She knows how to code. And she decided to put all three together into something that might actually help.</p>
+      <div class="founder-quote">"I didn't build this for a class. I built it because I kept seeing the same thing happen and I wanted it to stop happening."</div>
+      <p>Sarayu is her attempt to turn empathy into something tangible — a tool that grows with the people who use it and stays free for the schools that need it most.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section class="involved">
+  <div class="section-eyebrow reveal">Get involved</div>
+  <h2 class="section-title reveal">There's a place for everyone<br>in this <em>mission</em></h2>
+  <p class="section-sub reveal">Whether you're a teacher, a parent, or someone who just believes every student deserves to feel understood — here's how you can help.</p>
+
+  <div class="involved-grid">
+
+    <div class="involved-card reveal">
+      <span class="involved-tag" style="background:var(--sage-light);color:var(--sage-dark);">꩜ For educators</span>
+      <h3>Bring Sarayu to your classroom</h3>
+      <p>We're looking for a small group of teachers and aides willing to pilot Sarayu and help shape what it becomes.</p>
+      <ul class="involved-list">
+        <li>Try the daily log and calm zone for free</li>
+        <li>Share feedback that directly shapes features</li>
+        <li>Help us understand what real classrooms need</li>
+        <li>Get early access to AI insights as they improve</li>
+      </ul>
+      <a href="sarayu-landing.html#waitlist" class="involved-btn" style="background:var(--sage-dark);color:white;">Join the pilot →</a>
+    </div>
+
+    <div class="involved-card reveal">
+      <span class="involved-tag" style="background:var(--lavender-light);color:var(--lavender);">❃ For families</span>
+      <h3>Help us understand your child's world</h3>
+      <p>Parents and guardians have insights that no log can capture. Your perspective makes Sarayu smarter and more human.</p>
+      <ul class="involved-list">
+        <li>Share what works (and what doesn't) at home</li>
+        <li>Help us design the parent-facing features</li>
+        <li>Connect with other families navigating similar paths</li>
+        <li>Be part of shaping a tool your family actually needs</li>
+      </ul>
+      <a href="mailto:hello@sarayu.co" class="involved-btn" style="background:var(--lavender);color:white;">Share your story →</a>
+    </div>
+
+    <div class="involved-card reveal">
+      <span class="involved-tag" style="background:var(--peach-light);color:var(--peach);">✦ For supporters</span>
+      <h3>Help keep Sarayu free</h3>
+      <p>As a nonprofit, we rely on people who believe in this mission. No amount is too small — every contribution keeps Sarayu free for schools.</p>
+      <ul class="involved-list">
+        <li>Support development of new features</li>
+        <li>Help fund server and accessibility costs</li>
+        <li>Share Sarayu with schools in your community</li>
+        <li>Volunteer your skills (design, code, outreach)</li>
+      </ul>
+      <a href="mailto:hello@sarayu.co?subject=I want to support Sarayu" class="involved-btn" style="background:var(--peach);color:white;">Get in touch →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- NONPROFIT COMMITMENT -->
+<section class="nonprofit">
+  <div class="nonprofit-inner">
+    <div class="section-eyebrow reveal" style="color:var(--peach);">Our commitment</div>
+    <h2 class="reveal">We will <em>never</em> put profit<br>before the kids we serve</h2>
+    <p class="reveal">Sarayu is being built as a nonprofit from the very beginning — not as an afterthought once we've grown. These are our promises, in writing, to the students, families, and educators who trust us.</p>
+
+    <div class="nonprofit-pledges">
+      <div class="pledge reveal">
+        <div class="pledge-icon">◌</div>
+        <h4>Free, always</h4>
+        <p>Core features will always be free for schools and families. We will never restrict access to tools that a student needs.</p>
+      </div>
+      <div class="pledge reveal">
+        <div class="pledge-icon">⌁</div>
+        <h4>No ads, ever</h4>
+        <p>Student spaces are sacred. We will never run ads, partner with advertisers, or let commercial interests shape our product decisions.</p>
+      </div>
+      <div class="pledge reveal">
+        <div class="pledge-icon">⊛</div>
+        <h4>Your data stays yours</h4>
+        <p>Student data belongs to the school. We will never sell, license, or share individual student information with any third party.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="section-eyebrow reveal">Say hello</div>
+  <h2 class="reveal">We'd love to hear<br>from <em>you</em></h2>
+  <p class="reveal">Whether you have a story to share, a school that might benefit, a question about the mission, or just want to say you think this matters — we read every message.</p>
+
+  <div class="contact-methods reveal">
+    <a href="mailto:hello@sarayu.co" class="contact-row">
+      <span class="contact-row-icon">〰</span>
+      <div>
+        <div class="contact-row-label">Email us</div>
+        <div class="contact-row-value">hello@sarayu.co</div>
+      </div>
+    </a>
+    <a href="sarayu-landing.html#waitlist" class="contact-row">
+      <span class="contact-row-icon">⌁</span>
+      <div>
+        <div class="contact-row-label">Join the waitlist</div>
+        <div class="contact-row-value">Be first when we launch in your district</div>
+      </div>
+    </a>
+    <a href="sarayu-app.html" class="contact-row">
+      <span class="contact-row-icon">⊹</span>
+      <div>
+        <div class="contact-row-label">Try the demo</div>
+        <div class="contact-row-value">See how Sarayu works right now</div>
+      </div>
+    </a>
+  </div>
+
+  <a href="sarayu-landing.html#waitlist" class="btn-primary reveal">Join the waitlist → </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">𓆉 Sarayu</span>
+  <p>A nonprofit built with care for every student who deserves to be understood.<br>
+  Made by a student in the Bay Area who saw a girl sitting alone in PE — and decided to do something about it.<br><br>
+  <a href="sarayu-landing.html">Home</a> · <a href="sarayu-app.html">Try the demo</a> · <a href="sarayu-landing.html#waitlist">Join waitlist</a> · hello@sarayu.co</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if(entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 70);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
